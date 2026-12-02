@@ -326,6 +326,15 @@ impl EmacRegs {
 
     // ── MAC address ───────────────────────────────────────────────────────
 
+    /// Enables promiscuous mode.
+    ///
+    /// MAC receives valid Ethernet frames regardless of their destination MAC address.
+    ///
+    /// Clause 4.2.4.1.1 (Address recognition)
+    pub fn set_promiscuous(&self, en: bool) {
+        EMAC_MAC::regs().ff().modify(|_, w| w.pmode().bit(en));
+    }
+
     /// Programs the unicast MAC address (filter slot 0).
     pub fn set_mac_address(&self, addr: &[u8; 6]) {
         let hi = (addr[5] as u32) << 8 | (addr[4] as u32);
